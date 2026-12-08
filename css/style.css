@@ -50,9 +50,9 @@ animation:grain .5s steps(4) infinite}
 
 /* hero */
 .hero{min-height:100vh;display:flex;align-items:center;padding:120px clamp(16px,6vw,96px) 80px}
-.hero-text{max-width:min(60vw,1200px)}
+.hero-text{max-width:min(72vw,1500px)}
 .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:26px}
-h1{font-size:clamp(40px,4.6vw,100px)}
+h1{font-size:clamp(40px,4.2vw,96px)}
 .hero .lines .ln{white-space:nowrap}
 @media(max-width:820px){.hero-text{max-width:100%}.hero .lines .ln{white-space:normal}h1{font-size:clamp(40px,10vw,64px)}}
 .lines .ln{display:block;overflow:hidden;padding-bottom:.08em}.lines .ln>span{display:block}

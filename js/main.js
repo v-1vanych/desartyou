@@ -48,8 +48,10 @@ gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
 /* ---------- 3D ---------- */
 let scene = null;
 try { scene = initScene($('#gl')); } catch (e) { console.warn('WebGL off', e); }
-ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true,
-  onUpdate: s => scene && scene.setProgress(s.progress), onToggle: s => scene && scene.setVisible(s.isActive) });
+ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, onRefresh: () => scene && scene.setVisible(scrollY < innerHeight * 1.1),
+  onUpdate: s => scene && scene.setProgress(s.progress) });
+// 3D видно, поки перший екран хоч трохи на екрані (у т.ч. на самому верху сторінки)
+lenis.on('scroll', ({ scroll }) => scene && scene.setVisible(scroll < innerHeight * 1.1));
 gsap.to('#gl', { opacity: 0, scrollTrigger: { trigger: '.manifest', start: 'top 80%', end: 'top 10%', scrub: true } });
 
 /* ---------- старт ---------- */
