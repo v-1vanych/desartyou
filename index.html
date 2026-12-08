@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DESARTYOU · Дизайн інтер'єру</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body class="is-loading">
+
+<!-- ПРЕЛОАДЕР: план кімнати креслиться лініями -->
+<div id="preloader" aria-live="polite">
+  <svg class="pl-plan" viewBox="-1 -1 101 101" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="matrix(0.5,0.5,0.5,-0.5,49.25,49.5)"><path class="pl-line" pathLength="1" d="M-49.500 49.500 L-13.000 49.500 A8.5 8.5 0 0 0 -4.500 41.000 L-4.500 -30.000" style="animation-delay:0.00s"/><path class="pl-line" pathLength="1" d="M-4.500 -38.000 L-4.500 -41.000 A8.5 8.5 0 0 0 -13.000 -49.500 L-49.500 -49.500 L-49.500 -13.000 A8.5 8.5 0 0 0 -41.000 -4.500 L30.000 -4.500" style="animation-delay:0.15s"/><path class="pl-line" pathLength="1" d="M38.000 -4.500 L41.000 -4.500 A8.5 8.5 0 0 0 49.500 -13.000 L49.500 -49.500 L13.000 -49.500 A8.5 8.5 0 0 0 4.500 -41.000 L4.500 30.000" style="animation-delay:0.30s"/><path class="pl-line" pathLength="1" d="M4.500 38.000 L4.500 41.000 A8.5 8.5 0 0 0 13.000 49.500 L49.500 49.500 L49.500 13.000 A8.5 8.5 0 0 0 41.000 4.500 L-30.000 4.500" style="animation-delay:0.45s"/><path class="pl-line" pathLength="1" d="M-38.000 4.500 L-41.000 4.500 A8.5 8.5 0 0 0 -49.500 13.000 L-49.500 49.500" style="animation-delay:0.60s"/></g></svg>
+  <div class="pl-count"><span id="plNum">0</span>%</div>
+  <div class="pl-bar"><i id="plBar"></i></div>
+  <div class="pl-label" data-i18n="loading">Креслимо простір…</div>
+</div>
+
+<!-- ЗАВІСА між "сторінками" -->
+<div id="curtain"><span></span><span></span><span></span><span></span></div>
+
+<canvas id="gl"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="logo magnetic" data-curtain><img src="assets/mark.svg" alt=""><span>DESARTYOU<small>interior design</small></span></a>
+  <nav>
+    <a href="#directions" data-curtain data-i18n="nav_dir">Напрями</a>
+    <a href="#services" data-curtain data-i18n="nav_services">Послуги</a>
+    <a href="#projects" data-curtain data-i18n="nav_projects">Проєкти</a>
+    <a href="#contacts" data-curtain data-i18n="nav_contacts">Контакти</a>
+  </nav>
+  <div class="lang"><button data-lang="ua">UA</button><button data-lang="ru">RU</button></div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <p class="eyebrow" data-i18n="hero_eyebrow">Студія архітектури та дизайну інтер'єру · Київ</p>
+    <h1 class="lines" data-i18n-lines="hero_title">Архітектурний підхід|Дизайн поза часом</h1>
+    <p class="hero-sub blur-in" data-i18n="hero_sub">Об'єкти, наповнені силою та поетичністю. Від планування до останньої дверної ручки.</p>
+    <div class="hero-cta">
+      <a href="#contacts" class="btn magnetic" data-curtain><span data-i18n="cta">Обговорити проєкт</span></a>
+      <a href="#projects" class="btn ghost magnetic" data-curtain><span data-i18n="cta2">Дивитися роботи</span></a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span data-i18n="scroll">гортайте</span><i></i></div>
+</section>
+
+<!-- МАНІФЕСТ: послівна поява + розмиття→чіткість -->
+<section class="manifest">
+  <p class="split" data-i18n="manifest">Ми створюємо інтер'єри, в яких архітектура, світло та матеріал звучать як одне ціле. Кожен простір — це характер його власника, переведений у пропорції, фактури та тишу.</p>
+</section>
+
+<!-- ВІДЕО, синхронізоване зі скролом (закріплена секція) -->
+<section class="film" id="film">
+  <div class="film-pin">
+    <video id="filmVideo" src="assets/video/flythrough.mp4" poster="assets/video/poster.jpg" muted playsinline preload="auto"></video>
+    <canvas id="filmCanvas"></canvas>
+    <div class="film-caps">
+      <h3 class="cap" data-i18n="film1">Світло</h3>
+      <h3 class="cap" data-i18n="film2">Матеріал</h3>
+      <h3 class="cap" data-i18n="film3">Пропорція</h3>
+      <h3 class="cap" data-i18n="film4">Тиша</h3>
+    </div>
+    <div class="film-progress"><i></i></div>
+  </div>
+</section>
+
+
+<!-- ДВА ГОЛОВНІ НАПРЯМИ: закріплені панелі -->
+<section class="dirs" id="directions">
+  <p class="eyebrow dirs-label" data-i18n="dir_label">Два головні напрями</p>
+  <article class="dir">
+    <div class="dir-img clip ph" data-img="assets/site_hq/k180_Living_room_1.jpg"></div>
+    <div class="dir-text">
+      <b>01</b><h2 class="lines" data-i18n-lines="d1">Дизайн-проєкт</h2>
+      <h3 data-i18n="d1h"></h3><p class="blur-in" data-i18n="d1t"></p>
+      <ul><li data-i18n="d1a"></li><li data-i18n="d1b"></li><li data-i18n="d1c"></li></ul>
+      <div class="price" data-i18n="d1p"></div>
+      <a href="#contacts" class="btn magnetic" data-curtain><span data-i18n="order">Замовити</span></a>
+    </div>
+  </article>
+  <article class="dir rev">
+    <div class="dir-img clip ph" data-img="assets/site_hq/k180_Master-bedroom_3.jpg"></div>
+    <div class="dir-text">
+      <b>02</b><h2 class="lines" data-i18n-lines="d2">Авторський нагляд</h2>
+      <h3 data-i18n="d2h"></h3><p class="blur-in" data-i18n="d2t"></p>
+      <ul><li data-i18n="d2a"></li><li data-i18n="d2b"></li><li data-i18n="d2c"></li></ul>
+      <div class="price" data-i18n="d2p"></div>
+      <a href="#contacts" class="btn magnetic" data-curtain><span data-i18n="order">Замовити</span></a>
+    </div>
+  </article>
+</section>
+
+<!-- ПОСЛУГИ: горизонтальна прокрутка -->
+<section class="services" id="services">
+  <div class="h-pin">
+    <h2 class="h-title lines" data-i18n-lines="services_title">Послуги|і підхід</h2>
+    <div class="h-track">
+      <article class="card tilt"><div class="card-img ph" data-img="assets/site/k180_Living_room_2.jpg"></div><b>01</b><h3 data-i18n="s1">Дизайн-проєкт</h3><p data-i18n="s1t">Планування, візуалізації, робочі креслення та специфікації — повний пакет для реалізації.</p></article>
+      <article class="card tilt"><div class="card-img ph" data-img="assets/site/k180_Master-bedroom_5.jpg"></div><b>02</b><h3 data-i18n="s2">Авторський нагляд</h3><p data-i18n="s2t">Контролюємо, щоб на об'єкті вийшло саме те, що на рендері.</p></article>
+      <article class="card tilt"><div class="card-img ph" data-img="assets/site/h210_1-1.jpg"></div><b>03</b><h3 data-i18n="s3">Архітектурне проєктування</h3><p data-i18n="s3t">Будинки та фахверки — від концепції фасаду до конструктиву.</p></article>
+      <article class="card tilt"><div class="card-img ph" data-img="assets/site/k180_Hallway_1.jpg"></div><b>04</b><h3 data-i18n="s4">Ремонтно-будівельні роботи</h3><p data-i18n="s4t">Власна команда та перевірені підрядники під одним керівництвом.</p></article>
+      <article class="card tilt"><div class="card-img ph" data-img="assets/site/k180_Detals_2.jpg"></div><b>05</b><h3 data-i18n="s5">Виготовлення меблів</h3><p data-i18n="s5t">Корпусні та м'які меблі за індивідуальними кресленнями.</p></article>
+    </div>
+    <div class="h-progress"><i></i></div>
+  </div>
+</section>
+
+<!-- ПАРАЛАКС-ШАРИ ГЛИБИНИ -->
+<section class="depth">
+  <div class="layer l1 ph" data-img="assets/site_hq/k180_Master-bedroom_4.jpg"></div>
+  <div class="layer l2 ph" data-img="assets/site/k180_Bathroom_2.jpg"></div>
+  <div class="layer l3 ph" data-img="assets/site/k180_Living_room_2.jpg"></div>
+  <h2 class="depth-title mask-reveal" data-i18n="depth">Глибина простору</h2>
+</section>
+
+<!-- ПРОЄКТИ: clip-path + маска + шлейф + морфінг -->
+<section class="projects" id="projects">
+  <h2 class="lines" data-i18n-lines="projects_title">Наші|проєкти</h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+
+<!-- ПРОЖЕКТОР / ЛІХТАРИК -->
+<section class="spot" id="spot">
+  <div class="spot-img ph" data-img="assets/site_hq/k180_Master-bedroom_1.jpg"></div>
+  <div class="spot-dark"></div>
+  <div class="spot-text"><h2 data-i18n="spot">Світло вирішує все</h2><p data-i18n="spot_t">Проведіть курсором — освітлення ми проєктуємо так само уважно.</p></div>
+</section>
+
+<!-- ASCII / ДИЗЕРИНГ -->
+<section class="ascii">
+  <div class="ascii-wrap"><canvas id="asciiCanvas"></canvas></div>
+  <div class="ascii-text">
+    <h2 class="lines" data-i18n-lines="ascii_title">Від ескізу|до матеріалу</h2>
+    <p class="blur-in" data-i18n="ascii_t">Кожен проєкт починається з креслення. Наведіть на зображення — і схема стане простором.</p>
+  </div>
+</section>
+
+<!-- НАБЛИЖЕННЯ ДО НАСТУПНОЇ СЕКЦІЇ -->
+<section class="zoom" id="zoom">
+  <div class="zoom-pin">
+    <div class="zoom-frame ph" data-img="assets/site_hq/k180_Master-bedroom_2.jpg"></div>
+    <h2 class="zoom-word" data-i18n="zoom">Ласкаво просимо</h2>
+  </div>
+</section>
+
+<!-- КОНТАКТИ -->
+<section class="contacts" id="contacts">
+  <h2 class="lines" data-i18n-lines="contacts_title">Почнемо|ваш простір</h2>
+  <div class="c-grid">
+    <div>
+      <a class="phone magnetic" href="tel:+380964847659">+38 096 484 76 59</a>
+      <small>Viber · Telegram · WhatsApp</small>
+      <a class="phone" href="tel:+380978498950">+38 097 849 89 50</a>
+      <a class="phone" href="tel:+380738880485">+38 073 888 04 85</a>
+      <a class="mail" href="mailto:desartyou231078@gmail.com">desartyou231078@gmail.com</a>
+    </div>
+    <form class="sub" onsubmit="event.preventDefault();this.classList.add('ok')">
+      <h3 data-i18n="sub">Підписатися</h3>
+      <p data-i18n="sub_t">Підпишіться на розсилку та отримуйте найсвіжіші новини.</p>
+      <label><input type="email" required placeholder="email"><button class="btn magnetic" data-i18n="send">Надіслати</button></label>
+      <em data-i18n="thanks">Дякуємо! Ви підписані.</em>
+    </form>
+  </div>
+  <footer data-i18n="footer">© 2010 Студія дизайну інтер'єру Юлії Радецької</footer>
+</section>
+</main>
+
+<!-- Модалка для морфінгу -->
+<div id="modal" aria-hidden="true"><div class="m-bg"></div><div class="m-img"></div><div class="m-info"><h3></h3><p></p><button class="btn magnetic m-close" data-i18n="close">Закрити</button></div></div>
+
+<button id="toTop" class="magnetic" aria-label="Up">↑</button>
+<div class="watermark">PHIL &amp; IVANYCH AI</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/i18n.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
