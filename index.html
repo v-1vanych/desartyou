@@ -8,6 +8,7 @@
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<style>/* phil-watermark: live watermark; scroll-to-top above it */#toTop{bottom:calc(var(--pw-height,60px) + 12px)!important}</style>
 </head>
 <body class="is-loading">
 
@@ -179,12 +180,12 @@
 <div id="modal" aria-hidden="true"><div class="m-bg"></div><div class="m-img"></div><div class="m-info"><h3></h3><p></p><button class="btn magnetic m-close" data-i18n="close">Закрити</button></div></div>
 
 <button id="toTop" class="magnetic" aria-label="Up">↑</button>
-<div class="watermark">PHIL &amp; IVANYCH AI</div>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="js/i18n.js"></script>
 <script type="module" src="js/main.js"></script>
+<script src="watermark.js" defer></script>
 </body>
 </html>
